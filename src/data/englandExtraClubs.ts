@@ -1,0 +1,257 @@
+import { Team } from '../types/game';
+import { buildClubSquad } from './squadGenerator';
+
+export const ENGLAND_EXTRA_CLUBS: Team[] = [
+  {
+    id: 'team_brighton',
+    name: 'Brighton & Hove Albion',
+    nameAr: 'برايتون',
+    shortName: 'BHA',
+    city: 'Brighton',
+    leagueId: 'league_epl',
+    color: '#0057b8',
+    secondaryColor: '#ffffff',
+    badge: '/assets/logos/england/brighton.png',
+    stadium: 'Amex Stadium',
+    rating: 80,
+    transferBudget: 62,
+    wageBudget: 1950,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'attacking', playStyle: 'possession', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('bha', 80, 'england', [
+      { name: 'K. Mitoma', nameAr: 'كاورو ميتوما', position: 'LWF', overall: 83, nationality: 'Japan', flag: '🇯🇵', number: 22 },
+      { name: 'J. Pedro', nameAr: 'جواو بيدرو', position: 'CF', overall: 82, nationality: 'Brazil', flag: '🇧🇷', number: 9 },
+      { name: 'C. Baleba', nameAr: 'كارلوس باليبا', position: 'DMF', overall: 81, age: 22, nationality: 'Cameroon', flag: '🇨🇲', number: 20 },
+      { name: 'L. Vušković', nameAr: 'لوكا فوشكوفيتش', position: 'CB', overall: 79, age: 19, nationality: 'Croatia', flag: '🇭🇷', number: 44 },
+      { name: 'C. Kostoulas', nameAr: 'خارالامبوس كوستولاس', position: 'CF', overall: 77, age: 19, nationality: 'Greece', flag: '🇬🇷', number: 19 }
+    ])
+  },
+  {
+    id: 'team_brentford',
+    name: 'Brentford FC',
+    nameAr: 'برينتفورد',
+    shortName: 'BRE',
+    city: 'London',
+    leagueId: 'league_epl',
+    color: '#e30613',
+    secondaryColor: '#ffffff',
+    badge: '/assets/logos/england/brentford.png',
+    stadium: 'Gtech Community Stadium',
+    rating: 79,
+    transferBudget: 48,
+    wageBudget: 1650,
+    isUser: false,
+    tactics: { formation: '4-3-3', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('bre', 79, 'england', [
+      { name: 'B. Mbeumo', nameAr: 'بريان مبيومو', position: 'RWF', overall: 83, nationality: 'Cameroon', flag: '🇨🇲', number: 19 },
+      { name: 'Y. Wissa', nameAr: 'يوان ويسا', position: 'CF', overall: 81, nationality: 'DR Congo', flag: '🇨🇩', number: 11 },
+      { name: 'M. Damsgaard', nameAr: 'ميكيل دامسغارد', position: 'AMF', overall: 79, nationality: 'Denmark', flag: '🇩🇰', number: 24 }
+    ])
+  },
+  {
+    id: 'team_bournemouth',
+    name: 'AFC Bournemouth',
+    nameAr: 'بورنموث',
+    shortName: 'BOU',
+    city: 'Bournemouth',
+    leagueId: 'league_epl',
+    color: '#da291c',
+    secondaryColor: '#18181b',
+    badge: '/assets/logos/england/bournemouth.png',
+    stadium: 'Vitality Stadium',
+    rating: 79,
+    transferBudget: 50,
+    wageBudget: 1600,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'attacking', playStyle: 'quick_counter', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('bou', 79, 'england', [
+      { name: 'A. Semenyo', nameAr: 'أنطوان سيمينيو', position: 'RWF', overall: 81, nationality: 'Ghana', flag: '🇬🇭', number: 24 },
+      { name: 'J. Kluivert', nameAr: 'جاستن كلويفرت', position: 'AMF', overall: 80, nationality: 'Netherlands', flag: '🇳🇱', number: 19 },
+      { name: 'Evanilson', nameAr: 'إيفانيلسون', position: 'CF', overall: 80, nationality: 'Brazil', flag: '🇧🇷', number: 9 },
+      { name: 'E. Kroupi', nameAr: 'إيلي جونيور كروبي', position: 'CF', overall: 79, age: 20, nationality: 'France', flag: '🇫🇷', number: 22 }
+    ])
+  },
+  {
+    id: 'team_crystal_palace',
+    name: 'Crystal Palace',
+    nameAr: 'كريستال بالاس',
+    shortName: 'CRY',
+    city: 'London',
+    leagueId: 'league_epl',
+    color: '#1b458f',
+    secondaryColor: '#c4122e',
+    badge: '/assets/logos/england/crystal_palace.png',
+    stadium: 'Selhurst Park',
+    rating: 79,
+    transferBudget: 48,
+    wageBudget: 1650,
+    isUser: false,
+    tactics: { formation: '3-5-2', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: true, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('cry', 79, 'england', [
+      { name: 'E. Eze', nameAr: 'إيبيريتشي إيزي', position: 'AMF', overall: 83, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 10 },
+      { name: 'J. Mateta', nameAr: 'جان فيليب ماتيتا', position: 'CF', overall: 81, nationality: 'France', flag: '🇫🇷', number: 14 },
+      { name: 'M. Guéhi', nameAr: 'مارك غويهي', position: 'CB', overall: 82, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 6 }
+    ])
+  },
+  {
+    id: 'team_fulham',
+    name: 'Fulham FC',
+    nameAr: 'فولهام',
+    shortName: 'FUL',
+    city: 'London',
+    leagueId: 'league_epl',
+    color: '#18181b',
+    secondaryColor: '#ffffff',
+    badge: '/assets/logos/england/fulham.png',
+    stadium: 'Craven Cottage',
+    rating: 79,
+    transferBudget: 46,
+    wageBudget: 1600,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'possession', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('ful', 79, 'england', [
+      { name: 'A. Robinson', nameAr: 'أنتوني روبنسون', position: 'LB', overall: 82, nationality: 'USA', flag: '🇺🇸', number: 33 },
+      { name: 'E. Smith Rowe', nameAr: 'إميل سميث رو', position: 'AMF', overall: 80, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 32 },
+      { name: 'R. Jiménez', nameAr: 'راؤول خيمينيز', position: 'CF', overall: 79, nationality: 'Mexico', flag: '🇲🇽', number: 7 }
+    ])
+  },
+  {
+    id: 'team_forest',
+    name: 'Nottingham Forest',
+    nameAr: 'نوتنغهام فورست',
+    shortName: 'NFO',
+    city: 'Nottingham',
+    leagueId: 'league_epl',
+    color: '#dd0000',
+    secondaryColor: '#ffffff',
+    badge: '/assets/logos/england/forest.png',
+    stadium: 'City Ground',
+    rating: 80,
+    transferBudget: 54,
+    wageBudget: 1750,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: false, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('nfo', 80, 'england', [
+      { name: 'M. Gibbs-White', nameAr: 'مورغان غيبس وايت', position: 'AMF', overall: 82, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 10 },
+      { name: 'C. Wood', nameAr: 'كريس وود', position: 'CF', overall: 81, nationality: 'New Zealand', flag: '🇳🇿', number: 11 },
+      { name: 'Murillo', nameAr: 'موريلو', position: 'CB', overall: 82, nationality: 'Brazil', flag: '🇧🇷', number: 5 },
+      { name: 'O. Diomande', nameAr: 'عثمان ديوماندي', position: 'CB', overall: 82, age: 23, nationality: 'Ivory Coast', flag: '🇨🇮', number: 26 }
+    ])
+  },
+  {
+    id: 'team_leeds',
+    name: 'Leeds United',
+    nameAr: 'ليدز يونايتد',
+    shortName: 'LEE',
+    city: 'Leeds',
+    leagueId: 'league_epl',
+    color: '#1d4ed8',
+    secondaryColor: '#facc15',
+    badge: '/assets/logos/england/leeds.png',
+    stadium: 'Elland Road',
+    rating: 77,
+    transferBudget: 40,
+    wageBudget: 1400,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'attacking', playStyle: 'quick_counter', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('lee', 77, 'england', [
+      { name: 'W. Gnonto', nameAr: 'ويلفريد غنونتو', position: 'RWF', overall: 78, nationality: 'Italy', flag: '🇮🇹', number: 29 },
+      { name: 'E. Ampadu', nameAr: 'إيثان أمبادو', position: 'DMF', overall: 78, nationality: 'Wales', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', number: 4 }
+    ])
+  },
+  {
+    id: 'team_ipswich',
+    name: 'Ipswich Town',
+    nameAr: 'إيبسويتش تاون',
+    shortName: 'IPS',
+    city: 'Ipswich',
+    leagueId: 'league_epl',
+    color: '#1d4ed8',
+    secondaryColor: '#ffffff',
+    badge: '/assets/logos/england/ipswich.png',
+    stadium: 'Portman Road',
+    rating: 76,
+    transferBudget: 35,
+    wageBudget: 1200,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: true, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('ips', 76, 'england', [
+      { name: 'L. Delap', nameAr: 'ليام ديلاب', position: 'CF', overall: 78, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 19 },
+      { name: 'O. Hutchinson', nameAr: 'أوماري هاتشينسون', position: 'RWF', overall: 77, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 20 }
+    ])
+  },
+  {
+    id: 'team_sunderland',
+    name: 'Sunderland AFC',
+    nameAr: 'سندرلاند',
+    shortName: 'SUN',
+    city: 'Sunderland',
+    leagueId: 'league_epl',
+    color: '#dc2626',
+    secondaryColor: '#ffffff',
+    badge: '/assets/logos/england/sunderland.png',
+    stadium: 'Stadium of Light',
+    rating: 76,
+    transferBudget: 34,
+    wageBudget: 1150,
+    isUser: false,
+    tactics: { formation: '4-3-3', mentality: 'attacking', playStyle: 'possession', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('sun', 76, 'england', [
+      { name: 'E. Le Fée', nameAr: 'إنزو لو في', position: 'CMF', overall: 78, age: 26, nationality: 'France', flag: '🇫🇷', number: 28 },
+      { name: 'C. Rigg', nameAr: 'كريس ريغ', position: 'AMF', overall: 76, age: 19, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 11 }
+    ])
+  },
+  {
+    id: 'team_coventry',
+    name: 'Coventry City',
+    nameAr: 'كوفنتري سيتي',
+    shortName: 'COV',
+    city: 'Coventry',
+    leagueId: 'league_epl',
+    color: '#0284c7',
+    secondaryColor: '#ffffff',
+    badge: '/assets/logos/england/coventry.png',
+    stadium: 'Coventry Building Society Arena',
+    rating: 75,
+    transferBudget: 30,
+    wageBudget: 1050,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('cov', 75, 'england', [
+      { name: 'H. Wright', nameAr: 'حاجي رايت', position: 'CF', overall: 77, nationality: 'USA', flag: '🇺🇸', number: 11 },
+      { name: 'J. Rudoni', nameAr: 'جاك رودوني', position: 'AMF', overall: 76, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 5 }
+    ])
+  },
+  {
+    id: 'team_hull',
+    name: 'Hull City',
+    nameAr: 'هال سيتي',
+    shortName: 'HUL',
+    city: 'Hull',
+    leagueId: 'league_epl',
+    color: '#f59e0b',
+    secondaryColor: '#18181b',
+    badge: '/assets/logos/england/hull.png',
+    stadium: 'MKM Stadium',
+    rating: 74,
+    transferBudget: 26,
+    wageBudget: 980,
+    isUser: false,
+    tactics: { formation: '4-3-3', mentality: 'balanced', playStyle: 'possession', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('hul', 74, 'england', [
+      { name: 'M. Belloumi', nameAr: 'محمد البشير بلومي', position: 'RWF', overall: 76, nationality: 'Algeria', flag: '🇩🇿', number: 10 },
+      { name: 'A. Omur', nameAr: 'عبد القادر عمر', position: 'AMF', overall: 75, nationality: 'Turkey', flag: '🇹🇷', number: 7 }
+    ])
+  }
+];

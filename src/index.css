@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #040814;
+  --ink: #ffffff;
+  --accent: #2997ff;
+  --accent-glow: rgba(41, 151, 255, 0.4);
+  --lime: #d4ff00;
+  --ios-green: #30d158;
+  --glass-base: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.26);
+  --glass-specular: rgba(255, 255, 255, 0.62);
+  --glass-shadow: 0 20px 50px rgba(4, 10, 28, 0.42), 0 1.5px 0 rgba(255, 255, 255, 0.42) inset;
+}
+
+::selection {
+  background: #30d158;
+  color: #000;
+}
+
+/* Ambient Dark Stadium Backdrop */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 110%, #102a6b 0%, #071436 52%, #04091b 100%);
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 700px;
+  height: 700px;
+  background: #1a6cff;
+  top: -160px;
+  left: 12%;
+  opacity: 0.42;
+}
+
+.orb-2 {
+  width: 580px;
+  height: 580px;
+  background: #30d158;
+  bottom: -120px;
+  right: 8%;
+  opacity: 0.28;
+}
+
+.orb-3 {
+  width: 520px;
+  height: 520px;
+  background: #6e5ce6;
+  top: 35%;
+  right: 22%;
+  opacity: 0.34;
+}
+
+.stadium-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* Core iPhone Liquid Glass Utility Primitives */
+.badge-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 1.25rem 0.55rem 0.75rem;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  box-shadow:
+    0 12px 34px rgba(4, 10, 28, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.14);
+}
+
+.glass-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.15rem;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.98);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow:
+    0 8px 24px rgba(4, 10, 28, 0.26),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.15);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.glass-icon-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 8px 24px rgba(4, 10, 28, 0.26),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.15);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.frosted-monolith {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(18, 36, 78, 0.44) 60%,
+    rgba(10, 22, 52, 0.52) 100%
+  );
+  backdrop-filter: blur(36px) saturate(195%);
+  -webkit-backdrop-filter: blur(36px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 32px;
+  box-shadow:
+    0 28px 70px rgba(4, 10, 28, 0.48),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.14);
+  position: relative;
+}
+
+.frosted-monolith::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  pointer-events: none;
+}
+
+.glass-footer-dock {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(12, 24, 54, 0.46) 100%);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 -10px 35px rgba(4, 10, 28, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.ios-glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(18, 36, 76, 0.40) 58%,
+    rgba(10, 22, 50, 0.48) 100%
+  );
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow:
+    0 20px 50px rgba(4, 10, 28, 0.38),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+}
+
+.ios-glass-btn {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 10px 26px rgba(4, 10, 28, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.16);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+/* ==========================================================================
+   WHOLE-GAME IPHONE LIQUID GLASS THEME (.ios-liquid-theme)
+   Applies Apple frosted glass translucency, color refraction, specular top
+   rims, and luminous glass borders across all screens, cards, modals,
+   headers, inputs, and buttons.
+   ========================================================================== */
+
+/* Frosted Modal Backdrop Sheets */
+.ios-liquid-theme .fixed.inset-0[class*="bg-black/"] {
+  background-color: rgba(5, 12, 32, 0.56) !important;
+  backdrop-filter: blur(18px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+}
+
+/* Primary Cards, Panels, Modals, Headers & Footers */
+.ios-liquid-theme
+  :is(div, section, aside, article, form, header, footer, nav, ul):not(.fixed.inset-0):not(.no-glass):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="w-2"]):not([class*="w-3"]):is(
+    [class*="bg-[#0a"],
+    [class*="bg-[#0b"],
+    [class*="bg-[#0c"],
+    [class*="bg-[#0d"],
+    [class*="bg-[#0e"],
+    [class*="bg-[#0f"],
+    [class*="bg-[#04"],
+    [class*="bg-[#05"],
+    [class*="bg-[#06"],
+    [class*="bg-[#07"],
+    [class*="bg-[#08"],
+    [class*="bg-[#09"],
+    [class*="bg-[#10"],
+    [class*="bg-[#11"],
+    [class*="bg-[#12"],
+    [class*="bg-[#13"],
+    [class*="bg-[#14"],
+    [class*="bg-[#15"],
+    [class*="bg-[#16"],
+    [class*="bg-[#17"],
+    [class*="bg-[#18"],
+    [class*="bg-[#1a"],
+    [class*="bg-[#1d"],
+    [class*="bg-slate-9"],
+    [class*="bg-slate-800/"],
+    [class*="bg-black/4"],
+    [class*="bg-black/5"],
+    [class*="bg-black/6"],
+    [class*="bg-black/7"],
+    [class*="bg-black/8"],
+    [class*="bg-black/9"]
+  ) {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(20, 38, 78, 0.36) 55%,
+    rgba(10, 22, 48, 0.44) 100%
+  ) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  box-shadow:
+    0 16px 40px rgba(4, 10, 28, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.10) !important;
+}
+
+.ios-liquid-theme
+  :is(div, section, aside, article, form, header, footer, nav, ul):not(.fixed.inset-0):not(.no-glass):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="border-[#30d158"]):not([class*="border-[#5eead4"]):not([class*="border-[#d4ff00"]):not([class*="border-[#38bdf8"]):not([class*="border-[#2997ff"]):not([class*="border-amber"]):not([class*="border-rose"]):not([class*="border-emerald"]):not([class*="border-cyan"]):not([class*="border-sky"]):not([class*="border-purple"]):is(
+    [class*="bg-[#0"],
+    [class*="bg-[#1"],
+    [class*="bg-slate-9"],
+    [class*="bg-slate-800/"],
+    [class*="bg-black/4"],
+    [class*="bg-black/5"],
+    [class*="bg-black/6"],
+    [class*="bg-black/7"],
+    [class*="bg-black/8"],
+    [class*="bg-black/9"]
+  ) {
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+/* Lighter Nested Sub-Tiles inside Glass Panels */
+.ios-liquid-theme
+  :is(div, section, article):not(.fixed.inset-0):not(.no-glass):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):is(
+    [class*="bg-black/2"],
+    [class*="bg-black/3"],
+    [class*="bg-white/[0.0"],
+    [class*="bg-white/5"],
+    [class*="bg-white/6"],
+    [class*="bg-white/8"]
+  ) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow:
+    0 6px 20px rgba(4, 10, 28, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+/* Neutral & Dark Interactive Buttons -> Tactile iPhone Liquid Glass */
+.ios-liquid-theme
+  button:not(.no-glass):is(
+    [class*="bg-black/"],
+    [class*="bg-white/5"],
+    [class*="bg-white/8"],
+    [class*="bg-white/10"],
+    [class*="bg-white/15"],
+    [class*="bg-white/18"],
+    [class*="bg-white/20"],
+    [class*="bg-slate-8"],
+    [class*="bg-slate-9"],
+    [class*="bg-[#0"],
+    [class*="bg-[#1"]
+  ) {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  box-shadow:
+    0 8px 22px rgba(4, 10, 28, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.14) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-liquid-theme
+  button:not(.no-glass):not([class*="border-[#30d158"]):not([class*="border-[#5eead4"]):not([class*="border-[#d4ff00"]):not([class*="border-[#38bdf8"]):not([class*="border-[#2997ff"]):not([class*="border-amber"]):not([class*="border-rose"]):not([class*="border-emerald"]):not([class*="border-cyan"]):not([class*="border-sky"]):not([class*="border-purple"]):is(
+    [class*="bg-black/"],
+    [class*="bg-white/5"],
+    [class*="bg-white/8"],
+    [class*="bg-white/10"],
+    [class*="bg-white/15"],
+    [class*="bg-white/18"],
+    [class*="bg-white/20"],
+    [class*="bg-slate-8"],
+    [class*="bg-slate-9"],
+    [class*="bg-[#0"],
+    [class*="bg-[#1"]
+  ) {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+
+.ios-liquid-theme
+  button:not(:disabled):not(.no-glass):is(
+    [class*="bg-black/"],
+    [class*="bg-white/5"],
+    [class*="bg-white/8"],
+    [class*="bg-white/10"],
+    [class*="bg-white/15"],
+    [class*="bg-white/18"],
+    [class*="bg-white/20"],
+    [class*="bg-slate-8"],
+    [class*="bg-slate-9"],
+    [class*="bg-[#0"],
+    [class*="bg-[#1"]
+  ):hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Primary Colored CTA Buttons -> Glossy Apple Specular Glass Rim */
+.ios-liquid-theme
+  button:not(:disabled):not(.no-glass):is(
+    [class*="bg-[#30d158]"],
+    [class*="bg-[#d4ff00]"],
+    [class*="bg-emerald-"],
+    [class*="bg-rose-"],
+    [class*="bg-blue-"],
+    [class*="bg-amber-"],
+    [class*="bg-sky-"],
+    [class*="bg-gradient-to-"]
+  ) {
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  box-shadow:
+    0 10px 28px rgba(4, 12, 30, 0.30),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.68),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Frosted Glass Form Controls */
+.ios-liquid-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.ios-liquid-theme select,
+.ios-liquid-theme textarea {
+  background: rgba(255, 255, 255, 0.11) !important;
+  backdrop-filter: blur(20px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(175%) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 14px rgba(4, 10, 28, 0.18) !important;
+}
+
+.ios-liquid-theme select option {
+  background-color: #0b1428;
+  color: #f8fafc;
+}
+
+.font-space-mono {
+  font-family: 'Space Mono', monospace;
+}

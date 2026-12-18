@@ -1,0 +1,238 @@
+import { Team } from '../types/game';
+import { buildClubSquad } from './squadGenerator';
+
+export const SAUDI_EXTRA_CLUBS: Team[] = [
+  {
+    id: 'team_qadsiah',
+    name: 'Al-Qadsiah FC',
+    nameAr: 'القادسية السعودي',
+    shortName: 'QAD',
+    city: 'Khobar',
+    leagueId: 'league_saudi',
+    color: '#dc2626',
+    secondaryColor: '#facc15',
+    badge: '/assets/aistudio/al-qadsiah.football-logos.cc_824aa5e6.png',
+    stadium: 'Prince Saud bin Jalawi Stadium',
+    rating: 79,
+    transferBudget: 75,
+    wageBudget: 2300,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'attacking', playStyle: 'quick_counter', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('qad', 79, 'world', [
+      { name: 'P.-E. Aubameyang', nameAr: 'أوباميانغ', position: 'CF', overall: 82, nationality: 'Gabon', flag: '🇬🇦', number: 10 },
+      { name: 'Nacho Fernández', nameAr: 'ناتشو فرنانديز', position: 'CB', overall: 82, nationality: 'Spain', flag: '🇪🇸', number: 6 },
+      { name: 'J. Quiñones', nameAr: 'خوليان كينيونيس', position: 'LWF', overall: 81, nationality: 'Mexico', flag: '🇲🇽', number: 33 },
+      { name: 'K. Casteels', nameAr: 'كوين كاستيلس', position: 'GK', overall: 82, nationality: 'Belgium', flag: '🇧🇪', number: 1 },
+      { name: 'M. Al-Juwayr', nameAr: 'مصعب الجوير', position: 'CMF', overall: 78, age: 23, nationality: 'Saudi Arabia', flag: '🇸🇦', number: 8 }
+    ])
+  },
+  {
+    id: 'team_neom',
+    name: 'NEOM SC',
+    nameAr: 'نادي نيوم',
+    shortName: 'NEO',
+    city: 'Tabuk',
+    leagueId: 'league_saudi',
+    color: '#0f766e',
+    secondaryColor: '#d4ff00',
+    badge: '/assets/aistudio/neom.football-logos.cc_533cf4d9.png',
+    stadium: 'King Khalid Sport City',
+    rating: 78,
+    transferBudget: 120,
+    wageBudget: 2800,
+    isUser: false,
+    tactics: { formation: '4-3-3', mentality: 'attacking', playStyle: 'possession', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('neo', 78, 'world', [
+      { name: 'S. Benrahma', nameAr: 'سعيد بن رحمة', position: 'LWF', overall: 80, nationality: 'Algeria', flag: '🇩🇿', number: 22 },
+      { name: 'A. Hegazi', nameAr: 'أحمد حجازي', position: 'CB', overall: 79, nationality: 'Egypt', flag: '🇪🇬', number: 26 },
+      { name: 'S. Al-Faraj', nameAr: 'سلمان الفرج', position: 'CMF', overall: 78, nationality: 'Saudi Arabia', flag: '🇸🇦', number: 7 },
+      { name: 'A. Doucouré', nameAr: 'عبد الله دوكوري', position: 'CMF', overall: 79, nationality: 'Mali', flag: '🇲🇱', number: 16 }
+    ])
+  },
+  {
+    id: 'team_taawoun',
+    name: 'Al-Taawoun FC',
+    nameAr: 'التعاون السعودي',
+    shortName: 'TAA',
+    city: 'Buraidah',
+    leagueId: 'league_saudi',
+    color: '#eab308',
+    secondaryColor: '#1e3a8a',
+    badge: '/assets/aistudio/al-taawoun.football-logos.cc_16f3bd3a.png',
+    stadium: 'King Abdullah Sport City Stadium',
+    rating: 77,
+    transferBudget: 32,
+    wageBudget: 1250,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'possession', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('taa', 77, 'world', [
+      { name: 'M. Barrow', nameAr: 'موسى بارو', position: 'LWF', overall: 79, nationality: 'Gambia', flag: '🇬🇲', number: 99 },
+      { name: 'João Pedro', nameAr: 'جواو بيدرو', position: 'CF', overall: 78, nationality: 'Brazil', flag: '🇧🇷', number: 9 },
+      { name: 'A. El Mahdioui', nameAr: 'أشرف المهديوي', position: 'DMF', overall: 78, nationality: 'Netherlands', flag: '🇳🇱', number: 18 }
+    ])
+  },
+  {
+    id: 'team_fateh',
+    name: 'Al-Fateh SC',
+    nameAr: 'الفتح السعودي',
+    shortName: 'FAT',
+    city: 'Al-Ahsa',
+    leagueId: 'league_saudi',
+    color: '#15803d',
+    secondaryColor: '#ffffff',
+    badge: '/assets/aistudio/al-fateh.football-logos.cc_e6946d1c.png',
+    stadium: 'Al-Fateh Club Stadium',
+    rating: 75,
+    transferBudget: 24,
+    wageBudget: 1050,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: false, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('fat', 75, 'world', [
+      { name: 'M. Batna', nameAr: 'مراد باتنا', position: 'RWF', overall: 78, nationality: 'Morocco', flag: '🇲🇦', number: 11 },
+      { name: 'Djaniny', nameAr: 'دجانيني تافاريس', position: 'CF', overall: 76, nationality: 'Cape Verde', flag: '🇨🇻', number: 21 },
+      { name: 'S. Bendebka', nameAr: 'سفيان بن دبكة', position: 'CMF', overall: 76, nationality: 'Algeria', flag: '🇩🇿', number: 28 }
+    ])
+  },
+  {
+    id: 'team_fayha',
+    name: 'Al-Fayha FC',
+    nameAr: 'الفيحاء السعودي',
+    shortName: 'FAY',
+    city: 'Al Majmaah',
+    leagueId: 'league_saudi',
+    color: '#ea580c',
+    secondaryColor: '#1d4ed8',
+    badge: '/assets/aistudio/al-fayha.football-logos.cc_700bd995.png',
+    stadium: 'Al Majmaah Sports City',
+    rating: 74,
+    transferBudget: 20,
+    wageBudget: 920,
+    isUser: false,
+    tactics: { formation: '4-4-2', mentality: 'defensive', playStyle: 'quick_counter', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('fay', 74, 'world', [
+      { name: 'F. Sakala', nameAr: 'فاشون ساكالا', position: 'CF', overall: 77, nationality: 'Zambia', flag: '🇿🇲', number: 10 },
+      { name: 'C. Smalling', nameAr: 'كريس سمولينغ', position: 'CB', overall: 77, nationality: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', number: 5 },
+      { name: 'O. Shukurov', nameAr: 'أوتابيك شوكوروف', position: 'CMF', overall: 75, nationality: 'Uzbekistan', flag: '🇺🇿', number: 29 }
+    ])
+  },
+  {
+    id: 'team_khaleej',
+    name: 'Al-Khaleej FC',
+    nameAr: 'الخليج السعودي',
+    shortName: 'KHA',
+    city: 'Saihat',
+    leagueId: 'league_saudi',
+    color: '#16a34a',
+    secondaryColor: '#facc15',
+    badge: '/assets/aistudio/al-khaleej.football-logos.cc_69a8225b.png',
+    stadium: 'Prince Mohamed bin Fahd Stadium',
+    rating: 74,
+    transferBudget: 21,
+    wageBudget: 950,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'possession', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('kha', 74, 'world', [
+      { name: 'K. Fortounis', nameAr: 'كوستاس فورتونيس', position: 'AMF', overall: 78, nationality: 'Greece', flag: '🇬🇷', number: 10 },
+      { name: 'A. Al-Salem', nameAr: 'عبد الله آل سالم', position: 'CF', overall: 75, nationality: 'Saudi Arabia', flag: '🇸🇦', number: 9 },
+      { name: 'F. Martins', nameAr: 'فابيو مارتينز', position: 'LWF', overall: 76, nationality: 'Portugal', flag: '🇵🇹', number: 7 }
+    ])
+  },
+  {
+    id: 'team_kholood',
+    name: 'Al-Kholood Club',
+    nameAr: 'الخلود السعودي',
+    shortName: 'KHL',
+    city: 'Ar Rass',
+    leagueId: 'league_saudi',
+    color: '#dc2626',
+    secondaryColor: '#15803d',
+    badge: '/assets/aistudio/al-kholood.football-logos.cc_b4febac5.png',
+    stadium: 'Al-Hazem Club Stadium',
+    rating: 73,
+    transferBudget: 18,
+    wageBudget: 860,
+    isUser: false,
+    tactics: { formation: '4-3-3', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: false, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('khl', 73, 'world', [
+      { name: 'J. Muleka', nameAr: 'جاكسون موليكا', position: 'CF', overall: 76, nationality: 'DR Congo', flag: '🇨🇩', number: 40 },
+      { name: 'Á. Collado', nameAr: 'أليكس كولادو', position: 'AMF', overall: 75, nationality: 'Spain', flag: '🇪🇸', number: 10 },
+      { name: 'W. Troost-Ekong', nameAr: 'ويليام تروست إيكونغ', position: 'CB', overall: 76, nationality: 'Nigeria', flag: '🇳🇬', number: 5 }
+    ])
+  },
+  {
+    id: 'team_riyadh',
+    name: 'Al-Riyadh SC',
+    nameAr: 'نادي الرياض',
+    shortName: 'RIY',
+    city: 'Riyadh',
+    leagueId: 'league_saudi',
+    color: '#dc2626',
+    secondaryColor: '#0f172a',
+    badge: '/assets/aistudio/al-riyadh.football-logos.cc_2a69d13a.png',
+    stadium: 'Prince Faisal bin Fahd Stadium',
+    rating: 73,
+    transferBudget: 19,
+    wageBudget: 880,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'defensive', playStyle: 'quick_counter', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('riy', 73, 'world', [
+      { name: 'I. Bayesh', nameAr: 'إبراهيم بايش', position: 'RWF', overall: 75, nationality: 'Iraq', flag: '🇮🇶', number: 8 },
+      { name: 'F. Selemani', nameAr: 'فايز سليماني', position: 'LWF', overall: 75, nationality: 'Comoros', flag: '🇰🇲', number: 11 },
+      { name: 'M. Borjan', nameAr: 'ميلان بوريان', position: 'GK', overall: 76, nationality: 'Canada', flag: '🇨🇦', number: 82 }
+    ])
+  },
+  {
+    id: 'team_hazem',
+    name: 'Al-Hazem SC',
+    nameAr: 'الحزم السعودي',
+    shortName: 'HAZ',
+    city: 'Ar Rass',
+    leagueId: 'league_saudi',
+    color: '#b91c1c',
+    secondaryColor: '#facc15',
+    badge: '/assets/aistudio/al-hazem.football-logos.cc_b8d09c65.png',
+    stadium: 'Al-Hazem Club Stadium',
+    rating: 72,
+    transferBudget: 15,
+    wageBudget: 780,
+    isUser: false,
+    tactics: { formation: '4-4-2', mentality: 'defensive', playStyle: 'long_ball', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('haz', 72, 'world', [
+      { name: 'K. Al-Muwallad', nameAr: 'خالد المولد', position: 'CF', overall: 74, nationality: 'Saudi Arabia', flag: '🇸🇦', number: 9 },
+      { name: 'Z. Al-Shammari', nameAr: 'زايد الشمري', position: 'AMF', overall: 73, nationality: 'Saudi Arabia', flag: '🇸🇦', number: 10 },
+      { name: 'B. Bruno Viana', nameAr: 'برونو فيانا', position: 'CB', overall: 74, nationality: 'Brazil', flag: '🇧🇷', number: 4 }
+    ])
+  },
+  {
+    id: 'team_abha',
+    name: 'Abha Club',
+    nameAr: 'نادي أبها',
+    shortName: 'ABH',
+    city: 'Abha',
+    leagueId: 'league_saudi',
+    color: '#1e3a8a',
+    secondaryColor: '#dc2626',
+    badge: '/assets/aistudio/abha.football-logos.cc_92461ec2.png',
+    stadium: 'Prince Sultan bin Abdulaziz Stadium',
+    rating: 72,
+    transferBudget: 15,
+    wageBudget: 770,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('abh', 72, 'world', [
+      { name: 'A. Abdu', nameAr: 'أحمد عبده', position: 'CF', overall: 74, nationality: 'Saudi Arabia', flag: '🇸🇦', number: 9 },
+      { name: 'S. Bguir', nameAr: 'سعد بقير', position: 'AMF', overall: 75, nationality: 'Tunisia', flag: '🇹🇳', number: 10 },
+      { name: 'C. Tătărușanu', nameAr: 'تاتاروشانو', position: 'GK', overall: 75, nationality: 'Romania', flag: '🇷🇴', number: 1 }
+    ])
+  }
+];

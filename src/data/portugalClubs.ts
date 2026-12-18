@@ -1,0 +1,237 @@
+import { Team } from '../types/game';
+import { buildClubSquad } from './squadGenerator';
+
+export const PORTUGAL_EXTRA_CLUBS: Team[] = [
+  {
+    id: 'team_sporting',
+    name: 'Sporting CP',
+    nameAr: 'سبورتينغ لشبونة',
+    shortName: 'SCP',
+    city: 'Lisbon',
+    leagueId: 'league_portugal',
+    color: '#15803d',
+    secondaryColor: '#ffffff',
+    badge: '🦁',
+    stadium: 'Estádio José Alvalade',
+    rating: 83,
+    transferBudget: 65,
+    wageBudget: 2300,
+    isUser: false,
+    tactics: { formation: '3-5-2', mentality: 'attacking', playStyle: 'quick_counter', pressingHigh: true, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('scp', 83, 'world', [
+      { name: 'V. Gyökeres', nameAr: 'فيكتور جيوكيريس', position: 'CF', overall: 86, nationality: 'Sweden', flag: '🇸🇪', number: 9 },
+      { name: 'P. Gonçalves', nameAr: 'بيدرو غونسالفيس', position: 'AMF', overall: 83, nationality: 'Portugal', flag: '🇵🇹', number: 8 },
+      { name: 'M. Hjulmand', nameAr: 'مورتن هيولماند', position: 'DMF', overall: 82, nationality: 'Denmark', flag: '🇩🇰', number: 42 },
+      { name: 'G. Inácio', nameAr: 'غونسالو إيناسيو', position: 'CB', overall: 82, age: 25, nationality: 'Portugal', flag: '🇵🇹', number: 25 },
+      { name: 'J. Simões', nameAr: 'جواو سيمويس', position: 'CMF', overall: 77, age: 19, nationality: 'Portugal', flag: '🇵🇹', number: 52 }
+    ])
+  },
+  {
+    id: 'team_braga',
+    name: 'SC Braga',
+    nameAr: 'سبورتينغ براغا',
+    shortName: 'BRA',
+    city: 'Braga',
+    leagueId: 'league_portugal',
+    color: '#dc2626',
+    secondaryColor: '#ffffff',
+    badge: '⚔️',
+    stadium: 'Estádio Municipal de Braga',
+    rating: 79,
+    transferBudget: 32,
+    wageBudget: 1200,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'attacking', playStyle: 'possession', pressingHigh: true, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('brg', 79, 'world', [
+      { name: 'R. Horta', nameAr: 'ريكاردو هورتا', position: 'LWF', overall: 81, nationality: 'Portugal', flag: '🇵🇹', number: 21 },
+      { name: 'Bruma', nameAr: 'بروما', position: 'RWF', overall: 79, nationality: 'Portugal', flag: '🇵🇹', number: 7 },
+      { name: 'Matheus', nameAr: 'ماتيوس', position: 'GK', overall: 79, nationality: 'Brazil', flag: '🇧🇷', number: 1 }
+    ])
+  },
+  {
+    id: 'team_vitoria_sc',
+    name: 'Vitória SC',
+    nameAr: 'فيتوريا غيماريش',
+    shortName: 'VSC',
+    city: 'Guimarães',
+    leagueId: 'league_portugal',
+    color: '#1e293b',
+    secondaryColor: '#ffffff',
+    badge: '🛡️',
+    stadium: 'Estádio D. Afonso Henriques',
+    rating: 77,
+    transferBudget: 24,
+    wageBudget: 950,
+    isUser: false,
+    tactics: { formation: '4-3-3', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: true, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('vsc', 77, 'world', [
+      { name: 'T. Händel', nameAr: 'توماس هاندل', position: 'DMF', overall: 78, nationality: 'Portugal', flag: '🇵🇹', number: 8 },
+      { name: 'N. Oliveira', nameAr: 'نيلسون أوليفيرا', position: 'CF', overall: 77, nationality: 'Portugal', flag: '🇵🇹', number: 9 },
+      { name: 'B. Varela', nameAr: 'برونو فاريلا', position: 'GK', overall: 78, nationality: 'Portugal', flag: '🇵🇹', number: 14 }
+    ])
+  },
+  {
+    id: 'team_famalicao',
+    name: 'FC Famalicão',
+    nameAr: 'فاماليكاو البرتغالي',
+    shortName: 'FAM',
+    city: 'Vila Nova de Famalicão',
+    leagueId: 'league_portugal',
+    color: '#1d4ed8',
+    secondaryColor: '#ffffff',
+    badge: '/assets/aistudio/famalicao.football-logos.cc_d8bbacfc.png',
+    stadium: 'Estádio Municipal 22 de Junho',
+    rating: 75,
+    transferBudget: 18,
+    wageBudget: 760,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'possession', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('fam', 75, 'world', [
+      { name: 'G. Sá', nameAr: 'غوستافو سا', position: 'AMF', overall: 77, nationality: 'Portugal', flag: '🇵🇹', number: 20 },
+      { name: 'Sorriso', nameAr: 'سوريسو', position: 'RWF', overall: 75, nationality: 'Brazil', flag: '🇧🇷', number: 7 },
+      { name: 'Z. Youssouf', nameAr: 'زايدو يوسف', position: 'CMF', overall: 76, nationality: 'Comoros', flag: '🇰🇲', number: 28 }
+    ])
+  },
+  {
+    id: 'team_estoril',
+    name: 'GD Estoril Praia',
+    nameAr: 'إشتوريل برايا',
+    shortName: 'EST',
+    city: 'Estoril',
+    leagueId: 'league_portugal',
+    color: '#eab308',
+    secondaryColor: '#1d4ed8',
+    badge: '/assets/aistudio/estoril.football-logos.cc_1a4c48da.png',
+    stadium: 'Estádio António Coimbra da Mota',
+    rating: 74,
+    transferBudget: 16,
+    wageBudget: 700,
+    isUser: false,
+    tactics: { formation: '3-5-2', mentality: 'attacking', playStyle: 'possession', pressingHigh: false, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('est', 74, 'world', [
+      { name: 'A. Marqués', nameAr: 'أليخاندرو ماركيس', position: 'CF', overall: 75, nationality: 'Venezuela', flag: '🇻🇪', number: 9 },
+      { name: 'J. Holsgrove', nameAr: 'جوردان هولسغروف', position: 'CMF', overall: 74, nationality: 'Scotland', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', number: 10 },
+      { name: 'J. Robles', nameAr: 'جويل روبليس', position: 'GK', overall: 75, nationality: 'Spain', flag: '🇪🇸', number: 1 }
+    ])
+  },
+  {
+    id: 'team_casapia',
+    name: 'Casa Pia AC',
+    nameAr: 'كاسا بيا البرتغالي',
+    shortName: 'CAS',
+    city: 'Lisbon',
+    leagueId: 'league_portugal',
+    color: '#0f172a',
+    secondaryColor: '#ffffff',
+    badge: '/assets/aistudio/casa-pia-ac.football-logos.cc_8511c45d.png',
+    stadium: 'Estádio Municipal de Rio Maior',
+    rating: 74,
+    transferBudget: 15,
+    wageBudget: 680,
+    isUser: false,
+    tactics: { formation: '5-3-2', mentality: 'defensive', playStyle: 'quick_counter', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('cas', 74, 'world', [
+      { name: 'C. Cassiano', nameAr: 'كاسيانو', position: 'CF', overall: 75, nationality: 'Brazil', flag: '🇧🇷', number: 90 },
+      { name: 'T. Geraldes', nameAr: 'تياغو جيرالديس', position: 'AMF', overall: 74, nationality: 'Portugal', flag: '🇵🇹', number: 10 },
+      { name: 'P. Sequeira', nameAr: 'باتريك سيكويرا', position: 'GK', overall: 75, nationality: 'Costa Rica', flag: '🇨🇷', number: 1 }
+    ])
+  },
+  {
+    id: 'team_arouca',
+    name: 'FC Arouca',
+    nameAr: 'أروكا البرتغالي',
+    shortName: 'ARO',
+    city: 'Arouca',
+    leagueId: 'league_portugal',
+    color: '#eab308',
+    secondaryColor: '#1e3a8a',
+    badge: '/assets/aistudio/arouca.football-logos.cc_cf3625a8.png',
+    stadium: 'Estádio Municipal de Arouca',
+    rating: 74,
+    transferBudget: 15,
+    wageBudget: 670,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'possession', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('aro', 74, 'world', [
+      { name: 'J. Jason', nameAr: 'جاسون ريميسيرو', position: 'RWF', overall: 75, nationality: 'Spain', flag: '🇪🇸', number: 10 },
+      { name: 'H. Araújo', nameAr: 'هنريكي أراوخو', position: 'CF', overall: 74, nationality: 'Portugal', flag: '🇵🇹', number: 9 },
+      { name: 'D. Simão', nameAr: 'دافيد سيماو', position: 'CMF', overall: 74, nationality: 'Portugal', flag: '🇵🇹', number: 8 }
+    ])
+  },
+  {
+    id: 'team_estrela',
+    name: 'Estrela da Amadora',
+    nameAr: 'إستريلا دا أمادورا',
+    shortName: 'EDA',
+    city: 'Amadora',
+    leagueId: 'league_portugal',
+    color: '#dc2626',
+    secondaryColor: '#15803d',
+    badge: '/assets/aistudio/estrela-da-amadora.football-logos.cc_e4d34760.png',
+    stadium: 'Estádio José Gomes',
+    rating: 72,
+    transferBudget: 13,
+    wageBudget: 620,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'defensive', playStyle: 'quick_counter', pressingHigh: false, tempo: 'fast' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('eda', 72, 'world', [
+      { name: 'Kikas', nameAr: 'كيكاس', position: 'CF', overall: 74, nationality: 'Portugal', flag: '🇵🇹', number: 98 },
+      { name: 'L. Cordeiro', nameAr: 'ليو كورديرو', position: 'CMF', overall: 73, nationality: 'Brazil', flag: '🇧🇷', number: 6 },
+      { name: 'B. Brígido', nameAr: 'برونو بريجيدو', position: 'GK', overall: 73, nationality: 'Brazil', flag: '🇧🇷', number: 30 }
+    ])
+  },
+  {
+    id: 'team_alverca',
+    name: 'FC Alverca',
+    nameAr: 'ألفيركا البرتغالي',
+    shortName: 'ALV',
+    city: 'Alverca do Ribatejo',
+    leagueId: 'league_portugal',
+    color: '#1d4ed8',
+    secondaryColor: '#dc2626',
+    badge: '/assets/aistudio/alverca.football-logos.cc_91d4d6bd.png',
+    stadium: 'Complexo Desportivo FC Alverca',
+    rating: 71,
+    transferBudget: 12,
+    wageBudget: 580,
+    isUser: false,
+    tactics: { formation: '4-3-3', mentality: 'balanced', playStyle: 'quick_counter', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('alv', 71, 'world', [
+      { name: 'A. Carter', nameAr: 'أنطوني كارتر', position: 'CF', overall: 73, nationality: 'Australia', flag: '🇦🇺', number: 9 },
+      { name: 'Br. Varela', nameAr: 'برينو فاريلا', position: 'AMF', overall: 72, nationality: 'Brazil', flag: '🇧🇷', number: 10 },
+      { name: 'J. Bravim', nameAr: 'جواو برافيم', position: 'GK', overall: 72, nationality: 'Brazil', flag: '🇧🇷', number: 1 }
+    ])
+  },
+  {
+    id: 'team_academico_viseu',
+    name: 'Académico de Viseu',
+    nameAr: 'أكاديميكو دي فيزيو',
+    shortName: 'ACV',
+    city: 'Viseu',
+    leagueId: 'league_portugal',
+    color: '#0f172a',
+    secondaryColor: '#ffffff',
+    badge: '/assets/aistudio/academico-de-viseu.football-logos.cc_8d7aea3a.png',
+    stadium: 'Estádio do Fontelo',
+    rating: 71,
+    transferBudget: 12,
+    wageBudget: 570,
+    isUser: false,
+    tactics: { formation: '4-2-3-1', mentality: 'balanced', playStyle: 'possession', pressingHigh: false, tempo: 'standard' },
+    stats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 },
+    players: buildClubSquad('acv', 71, 'world', [
+      { name: 'A. Clóvis', nameAr: 'أندريه كلوفيس', position: 'CF', overall: 74, nationality: 'Brazil', flag: '🇧🇷', number: 33 },
+      { name: 'Y. Quizera', nameAr: 'فامانا كيزيرا', position: 'AMF', overall: 73, nationality: 'Burundi', flag: '🇧🇮', number: 10 },
+      { name: 'D. Mbaye', nameAr: 'دومينيك مباي', position: 'GK', overall: 72, nationality: 'Senegal', flag: '🇸🇳', number: 1 }
+    ])
+  }
+];
