@@ -1,0 +1,6 @@
+{
+  "name": "eFootball Career Mode - Master League",
+  "description": "لعبة محاكاة طور المهنة والماستر ليج بنمط إي فوت بول: إدارة التشكيلة، سوق الانتقالات، ومباريات تفاعلية حية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

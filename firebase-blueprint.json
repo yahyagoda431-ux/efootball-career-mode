@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII manager account profile linked via Google, Facebook, or Guest.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["google.com", "facebook.com", "anonymous"],
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "provider", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII document for the authenticated manager account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "CareerSummary": {
+      "title": "CareerSummary",
+      "description": "Cloud-synced manager career snapshot including club squad and league standings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "managerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userTeamId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userTeamName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "userTeamNameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "selectedLeagueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "currentSeason": {
+          "type": "number"
+        },
+        "currentWeek": {
+          "type": "number"
+        },
+        "totalWeeks": {
+          "type": "number"
+        },
+        "boardConfidence": {
+          "type": "number"
+        },
+        "fanLoyalty": {
+          "type": "number"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "normal", "hard", "legend"],
+          "maxLength": 20
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ar", "en"],
+          "maxLength": 8
+        },
+        "lastPlayedAt": {
+          "type": "number"
+        },
+        "userTeamSnapshot": {
+          "type": "object"
+        },
+        "leagueStandings": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "careerId",
+        "managerName",
+        "userTeamId",
+        "userTeamName",
+        "userTeamNameAr",
+        "selectedLeagueId",
+        "currentSeason",
+        "currentWeek",
+        "totalWeeks",
+        "boardConfidence",
+        "fanLoyalty",
+        "difficulty",
+        "language",
+        "lastPlayedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/public/{docId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public manager display profile (no PII) strictly owned by userId."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII (email) strictly restricted to the owning user."
+    },
+    "/users/{userId}/careers/{careerId}": {
+      "schema": { "$ref": "#/entities/CareerSummary" },
+      "description": "Cloud-synced manager careers belonging strictly to userId."
+    }
+  }
+}

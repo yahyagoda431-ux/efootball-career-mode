@@ -1,0 +1,263 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOrSupportedProvider() {
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        request.auth.token.firebase.sign_in_provider == 'facebook.com' ||
+        request.auth.token.firebase.sign_in_provider == 'anonymous'
+      );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidPublicProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'displayName', 'provider', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'photoUrl', 'provider', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && data.provider is string
+        && data.provider.size() <= 32
+        && data.provider in ['google.com', 'facebook.com', 'anonymous']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, userId) {
+      return data.keys().hasAll(['ownerId', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'email', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.email is string
+        && data.email.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCareerSummary(data, userId, careerId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'careerId',
+          'managerName',
+          'userTeamId',
+          'userTeamName',
+          'userTeamNameAr',
+          'selectedLeagueId',
+          'currentSeason',
+          'currentWeek',
+          'totalWeeks',
+          'boardConfidence',
+          'fanLoyalty',
+          'difficulty',
+          'language',
+          'lastPlayedAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'careerId',
+          'managerName',
+          'userTeamId',
+          'userTeamName',
+          'userTeamNameAr',
+          'selectedLeagueId',
+          'currentSeason',
+          'currentWeek',
+          'totalWeeks',
+          'boardConfidence',
+          'fanLoyalty',
+          'difficulty',
+          'language',
+          'lastPlayedAt',
+          'userTeamSnapshot',
+          'leagueStandings',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.careerId is string
+        && data.careerId == careerId
+        && isValidId(data.careerId)
+        && data.managerName is string
+        && data.managerName.size() >= 1
+        && data.managerName.size() <= 80
+        && data.userTeamId is string
+        && data.userTeamId.size() >= 1
+        && data.userTeamId.size() <= 80
+        && data.userTeamId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.userTeamName is string
+        && data.userTeamName.size() >= 1
+        && data.userTeamName.size() <= 100
+        && data.userTeamNameAr is string
+        && data.userTeamNameAr.size() >= 1
+        && data.userTeamNameAr.size() <= 100
+        && data.selectedLeagueId is string
+        && data.selectedLeagueId.size() >= 1
+        && data.selectedLeagueId.size() <= 80
+        && data.selectedLeagueId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.currentSeason is number
+        && data.currentSeason >= 1
+        && data.currentSeason <= 100
+        && data.currentWeek is number
+        && data.currentWeek >= 1
+        && data.currentWeek <= 100
+        && data.totalWeeks is number
+        && data.totalWeeks >= 1
+        && data.totalWeeks <= 100
+        && data.boardConfidence is number
+        && data.boardConfidence >= 0
+        && data.boardConfidence <= 100
+        && data.fanLoyalty is number
+        && data.fanLoyalty >= 0
+        && data.fanLoyalty <= 100
+        && data.difficulty is string
+        && data.difficulty.size() <= 20
+        && data.difficulty in ['easy', 'normal', 'hard', 'legend']
+        && data.language is string
+        && data.language.size() <= 8
+        && data.language in ['ar', 'en']
+        && data.lastPlayedAt is number
+        && data.lastPlayedAt >= 0
+        && (!('userTeamSnapshot' in data) || (
+          data.userTeamSnapshot is map
+          && data.userTeamSnapshot.keys().size() <= 20
+          && (!('players' in data.userTeamSnapshot) || (
+            data.userTeamSnapshot.players is list
+            && data.userTeamSnapshot.players.size() <= 45
+            && (data.userTeamSnapshot.players.size() == 0 || data.userTeamSnapshot.players[0] is map)
+          ))
+        ))
+        && (!('leagueStandings' in data) || (
+          data.leagueStandings is list
+          && data.leagueStandings.size() <= 30
+          && (data.leagueStandings.size() == 0 || data.leagueStandings[0] is map)
+        ))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/public/{docId} {
+      allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile' && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isValidId(docId)
+        && docId == 'profile'
+        && isOwner(userId)
+        && isVerifiedOrSupportedProvider()
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidId(docId)
+        && docId == 'profile'
+        && isOwner(userId)
+        && isVerifiedOrSupportedProvider()
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'provider', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(docId) && docId == 'profile' && isOwner(userId);
+    }
+
+    match /users/{userId}/private/{docId} {
+      allow get: if isValidId(userId) && isValidId(docId) && docId == 'info' && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isValidId(docId)
+        && docId == 'info'
+        && isOwner(userId)
+        && isVerifiedOrSupportedProvider()
+        && isValidPrivateInfo(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidId(docId)
+        && docId == 'info'
+        && isOwner(userId)
+        && isVerifiedOrSupportedProvider()
+        && isValidPrivateInfo(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(docId) && docId == 'info' && isOwner(userId);
+    }
+
+    match /users/{userId}/careers/{careerId} {
+      allow get: if isValidId(userId) && isValidId(careerId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(userId)
+        && isValidId(careerId)
+        && isOwner(userId)
+        && isVerifiedOrSupportedProvider()
+        && isValidCareerSummary(incoming(), userId, careerId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidId(careerId)
+        && isOwner(userId)
+        && isVerifiedOrSupportedProvider()
+        && isValidCareerSummary(incoming(), userId, careerId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().careerId == existing().careerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'managerName',
+          'userTeamId',
+          'userTeamName',
+          'userTeamNameAr',
+          'selectedLeagueId',
+          'currentSeason',
+          'currentWeek',
+          'totalWeeks',
+          'boardConfidence',
+          'fanLoyalty',
+          'difficulty',
+          'language',
+          'lastPlayedAt',
+          'userTeamSnapshot',
+          'leagueStandings',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isValidId(careerId) && isOwner(userId);
+    }
+  }
+}
